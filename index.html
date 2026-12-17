@@ -3,292 +3,268 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Project Lumen Wall — board</title>
+<title>Project Lumen Wall — mosaic</title>
 <style>
-/* STYLE PROVIDER (Law 6): all visual values are tokens in :root only */
+/* STYLE PROVIDER (Law 6): every visual value is a token in :root only */
 :root{
-  --c-bg:#0b1020; --c-bg2:#101736; --c-ink:#e8ecf8; --c-muted:#9aa4c7;
+  --c-bg:#070b18; --c-bg2:#0d1330; --c-ink:#e8ecf8; --c-muted:#9aa4c7;
   --c-amber:#ffd166; --c-amber2:#ffb703; --c-cyan:#4cc9f0; --c-magenta:#f72585;
-  --c-green:#06d6a0; --c-pink:#ff7ab0; --c-paper:#ffffff; --c-print-ink:#111111; --c-print-muted:#333333;
-  --s-card:rgba(255,255,255,.06); --s-card-hi:rgba(255,255,255,.09);
-  --s-line:rgba(255,255,255,.16); --s-hi:rgba(255,255,255,.08);
+  --c-green:#06d6a0; --c-pink:#ff7ab0; --c-paper:#ffffff;
+  --c-print-ink:#111111; --c-print-muted:#333333; --c-link:#0645ad;
+  --s-glass:rgba(255,255,255,.05); --s-line:rgba(255,255,255,.14);
   --s-amber-12:rgba(255,209,102,.12); --s-amber-08:rgba(255,209,102,.08);
   --s-cyan-10:rgba(76,201,240,.10); --s-magenta-10:rgba(247,37,133,.10);
-  --s-green-18:rgba(6,214,160,.18);
+  --s-green-18:rgba(6,214,160,.18); --transparent:transparent;
   --g-amber-55:rgba(255,209,102,.55); --g-amber-85:rgba(255,209,102,.85);
   --g-amber-35:rgba(255,209,102,.35); --g-cyan-45:rgba(76,201,240,.45);
-  --g-cyan-60:rgba(76,201,240,.60); --g-cyan-80:rgba(76,201,240,.80);
-  --g-magenta-35:rgba(247,37,133,.35); --g-magenta-75:rgba(247,37,133,.75);
-  --g-green-50:rgba(6,214,160,.50);
-  --wash-magenta:rgba(247,37,133,.22); --wash-cyan:rgba(76,201,240,.20);
-  --wash-amber:rgba(255,209,102,.16); --transparent:transparent;
-  --bg-base:linear-gradient(160deg,var(--c-bg),var(--c-bg2) 55%,var(--c-bg));
+  --g-cyan-60:rgba(76,201,240,.60); --g-magenta-35:rgba(247,37,133,.35);
+  --g-magenta-75:rgba(247,37,133,.75); --g-green-50:rgba(6,214,160,.50);
+  --g-screen:rgba(76,201,240,.16); --g-screen-hi:rgba(255,209,102,.30);
+  --wash-magenta:rgba(247,37,133,.20); --wash-cyan:rgba(76,201,240,.18);
+  --wash-amber:rgba(255,209,102,.14);
+  --bg-wall:linear-gradient(165deg,var(--c-bg),var(--c-bg2) 60%,var(--c-bg));
   --grad-badge:linear-gradient(90deg,var(--c-amber),var(--c-amber2));
   --grad-num:linear-gradient(135deg,var(--c-cyan),var(--c-amber));
   --grad-stat:linear-gradient(90deg,var(--c-amber),var(--c-cyan));
+  --grad-screen:linear-gradient(150deg,rgba(76,201,240,.10),rgba(247,37,133,.07) 55%,rgba(255,209,102,.08));
+  --scanline:repeating-linear-gradient(0deg,rgba(255,255,255,.028) 0 1px,var(--transparent) 1px 3px);
   --font-ui:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
-  --fs-badge:13px; --fs-h1:44px; --fs-node:22px; --fs-body:14px; --fs-small:12px;
-  --fs-big:30px; --fw-bold:700; --fw-black:800;
-  --r-card:18px; --r-pill:999px; --r-sm:10px;
-  --sh-card:0 14px 44px rgba(0,0,0,.45); --sh-hi:inset 0 1px 0 var(--s-hi);
-  --sh-badge:0 0 24px var(--g-amber-55); --sh-badge-hi:0 0 42px var(--g-amber-85);
-  --sh-num:0 0 18px var(--g-cyan-45); --sh-bus:0 0 14px var(--g-cyan-60);
-  --sh-frame-lo:0 0 8px var(--g-magenta-35); --sh-frame-hi:0 0 22px var(--g-magenta-75);
-  --dur-pulse:2.4s; --dur-flow:1.1s; --dur-frame:2s;
-  --ease:linear; --ease-io:ease-in-out;
-  --bus-seg:18px; --bus-pitch:34px;
-  --node-w:340px; --node-w-lg:420px;
+  --fs-badge:12px; --fs-h1:clamp(30px,5vw,54px); --fs-tile:17px; --fs-body:13px; --fs-small:11px;
+  --fs-big:26px; --fw-bold:700; --fw-black:800;
+  --r-tile:14px; --r-pill:999px; --r-sm:10px;
+  --sh-tile:0 10px 30px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.07);
+  --sh-screen-lo:inset 0 0 24px var(--g-screen);
+  --sh-screen-hi:inset 0 0 44px var(--g-screen-hi);
+  --dur-pulse:2.6s; --dur-frame:2.2s; --dur-flow:1.1s; --ease-io:ease-in-out; --ease:linear;
+  --bus-seg:16px; --bus-pitch:30px;
 }
 *{box-sizing:border-box; margin:0; padding:0;}
-html,body{height:100%; overflow:hidden;}
-body{font-family:var(--font-ui); color:var(--c-ink); background:var(--c-bg);}
-.bg{position:fixed; inset:0; z-index:0;
+html,body{min-height:100%;}
+body{font-family:var(--font-ui); color:var(--c-ink); background:var(--c-bg); line-height:1.5;}
+.bg{position:fixed; inset:0; z-index:-1;
   background:
-    radial-gradient(900px 500px at 15% -5%, var(--wash-magenta), var(--transparent) 60%),
-    radial-gradient(1000px 600px at 90% 10%, var(--wash-cyan), var(--transparent) 60%),
-    radial-gradient(800px 700px at 50% 110%, var(--wash-amber), var(--transparent) 60%),
-    var(--bg-base);
+    radial-gradient(900px 500px at 12% -5%, var(--wash-magenta), var(--transparent) 60%),
+    radial-gradient(1000px 600px at 92% 8%, var(--wash-cyan), var(--transparent) 60%),
+    radial-gradient(900px 700px at 50% 115%, var(--wash-amber), var(--transparent) 60%),
+    var(--bg-wall);
 }
-#board{position:fixed; inset:0; z-index:1; cursor:grab;}
-#board.panning{cursor:grabbing;}
-#viewport{position:absolute; top:0; left:0; transform-origin:0 0;}
-#edges{position:absolute; top:0; left:0; overflow:visible;}
-#edges path{fill:none; stroke:var(--c-cyan); stroke-width:2; opacity:.5;
-  stroke-dasharray:6 6; animation:flowEdge 1.2s var(--ease) infinite;}
-@keyframes flowEdge{to{stroke-dashoffset:-12;}}
-.node{position:absolute; width:var(--node-w); background:var(--s-card);
-  border:1px solid var(--s-line); border-radius:var(--r-card); padding:18px;
-  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
-  box-shadow:var(--sh-card), var(--sh-hi); cursor:grab; user-select:none;}
-.node.wide{width:var(--node-w-lg);}
-.node.dragging{cursor:grabbing; z-index:5; border-color:var(--c-amber);}
-.node h3{font-size:var(--fs-node); margin-bottom:8px; display:flex; align-items:center; gap:10px;}
-.node h3 .dot{width:12px; height:12px; border-radius:50%; background:var(--grad-num);
-  box-shadow:var(--sh-num); flex:none; animation:pulseDot var(--dur-pulse) var(--ease-io) infinite;}
-@keyframes pulseDot{0%,100%{transform:scale(1);}50%{transform:scale(1.35);}}
-.node p, .node li{font-size:var(--fs-body); color:var(--c-muted);}
-.node b{color:var(--c-ink);}
-.node ul{padding-left:18px;}
-.node li{margin:4px 0;}
-.badge{display:inline-block; padding:6px 16px; border-radius:var(--r-pill); font-weight:var(--fw-bold);
+header{text-align:center; padding:34px 16px 8px;}
+.badge{display:inline-block; padding:6px 18px; border-radius:var(--r-pill); font-weight:var(--fw-bold);
   letter-spacing:.12em; text-transform:uppercase; font-size:var(--fs-badge); color:var(--c-bg);
-  background:var(--grad-badge); box-shadow:var(--sh-badge); animation:badgePulse var(--dur-pulse) var(--ease-io) infinite;}
-@keyframes badgePulse{0%,100%{box-shadow:0 0 14px var(--g-amber-35);}50%{box-shadow:var(--sh-badge-hi);}}
-h1{font-size:var(--fs-h1); font-weight:var(--fw-black); margin:12px 0 6px;}
-#hud{position:fixed; top:14px; right:16px; z-index:10; display:flex; gap:8px;}
-#hud button{font-family:var(--font-ui); font-weight:var(--fw-bold); font-size:var(--fs-body);
-  color:var(--c-ink); background:var(--s-card); border:1px solid var(--s-line);
-  border-radius:var(--r-sm); padding:8px 14px; cursor:pointer; backdrop-filter:blur(10px);}
-#hud button:hover{border-color:var(--c-amber);}
-#hint{position:fixed; bottom:12px; left:16px; z-index:10; color:var(--c-muted); font-size:var(--fs-small);}
+  background:var(--grad-badge); box-shadow:0 0 22px var(--g-amber-55);
+  animation:badgePulse var(--dur-pulse) var(--ease-io) infinite;}
+@keyframes badgePulse{0%,100%{box-shadow:0 0 12px var(--g-amber-35);}50%{box-shadow:0 0 40px var(--g-amber-85);}}
+h1{font-size:var(--fs-h1); font-weight:var(--fw-black); margin:14px 0 4px;
+  background:linear-gradient(92deg,var(--c-paper),var(--c-amber) 40%,var(--c-cyan) 75%,var(--c-paper));
+  -webkit-background-clip:text; background-clip:text; color:var(--transparent);}
+.sub{color:var(--c-muted); font-size:var(--fs-body);}
+.sub b{color:var(--c-ink);}
+
+/* ---- the mosaic wall of screens ---- */
+.mosaic{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px;
+  max-width:1280px; margin:26px auto 60px; padding:0 22px; perspective:1200px;}
+.tile{position:relative; border-radius:var(--r-tile); padding:18px; cursor:pointer;
+  background:var(--s-glass); border:1px solid var(--s-line); box-shadow:var(--sh-tile);
+  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  overflow:hidden; transition:transform .25s var(--ease-io), border-color .25s, box-shadow .25s;}
+.tile::before{content:""; position:absolute; inset:0; background:var(--grad-screen);
+  box-shadow:var(--sh-screen-lo); animation:screenGlow var(--dur-frame) var(--ease-io) infinite; pointer-events:none;}
+.tile::after{content:""; position:absolute; inset:0; background:var(--scanline); pointer-events:none; opacity:.7;}
+.tile:nth-child(3n)::before{animation-delay:.7s;}
+.tile:nth-child(3n+1)::before{animation-delay:1.3s;}
+@keyframes screenGlow{0%,100%{box-shadow:var(--sh-screen-lo);}50%{box-shadow:var(--sh-screen-hi);}}
+.tile:hover{transform:translateY(-4px) rotateX(2deg); border-color:var(--c-amber);
+  box-shadow:0 18px 44px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.1);}
+.tile h2{font-size:var(--fs-tile); display:flex; align-items:center; gap:9px; margin-bottom:8px; position:relative; z-index:1;}
+.tile h2 .dot{width:11px; height:11px; border-radius:50%; background:var(--grad-num);
+  box-shadow:0 0 12px var(--g-cyan-60); flex:none; animation:dotPulse var(--dur-pulse) var(--ease-io) infinite;}
+@keyframes dotPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.4);}}
+.tile p, .tile li{font-size:var(--fs-body); color:var(--c-muted); position:relative; z-index:1;}
+.tile b{color:var(--c-ink);}
+.tile ul{padding-left:17px; position:relative; z-index:1;}
+.tile li{margin:3px 0;}
+.tile .more{position:absolute; bottom:10px; right:14px; font-size:var(--fs-small); color:var(--c-cyan); z-index:1;}
+
+.busline{height:5px; border-radius:var(--r-pill); margin:9px 0;
+  background:repeating-linear-gradient(90deg,var(--c-cyan) 0 var(--bus-seg),var(--transparent) var(--bus-seg) var(--bus-pitch));
+  background-size:var(--bus-pitch) 100%; animation:flowBus var(--dur-flow) var(--ease) infinite;
+  box-shadow:0 0 12px var(--g-cyan-60); position:relative; z-index:1;}
+@keyframes flowBus{to{background-position:var(--bus-pitch) 0;}}
+.frames{display:flex; justify-content:space-between; gap:3px; position:relative; z-index:1;}
+.fbox{border:2px solid var(--c-magenta); border-radius:var(--r-sm); padding:3px 7px; font-size:var(--fs-small);
+  font-weight:var(--fw-bold); background:var(--s-magenta-10); animation:framePulse var(--dur-frame) var(--ease-io) infinite;}
+@keyframes framePulse{0%,100%{box-shadow:0 0 6px var(--g-magenta-35);}50%{box-shadow:0 0 18px var(--g-magenta-75);}}
+.machine{display:flex; flex-wrap:wrap; gap:5px; align-items:center; position:relative; z-index:1;}
+.machine .st{padding:5px 10px; border-radius:var(--r-sm); font-size:var(--fs-small); font-weight:var(--fw-bold);
+  border:2px solid var(--c-cyan); background:var(--s-cyan-10);}
+.machine .ar{color:var(--c-muted);}
 a.buy{color:var(--c-cyan); text-decoration:none; font-weight:600; border-bottom:1px dashed var(--g-cyan-45);}
 a.buy:hover{color:var(--c-amber);}
-.tag{display:inline-block; padding:2px 10px; border-radius:var(--r-pill); font-size:var(--fs-small); font-weight:var(--fw-bold);}
+.tag{display:inline-block; padding:2px 9px; border-radius:var(--r-pill); font-size:var(--fs-small); font-weight:var(--fw-bold);}
 .tag.best{background:var(--s-green-18); color:var(--c-green); border:1px solid var(--g-green-50);}
 .tag.alt{background:var(--s-cyan-10); color:var(--c-cyan); border:1px solid var(--g-cyan-45);}
 .tag.warn{background:var(--s-magenta-10); color:var(--c-pink); border:1px solid var(--g-magenta-35);}
-.busline{height:6px; border-radius:var(--r-pill); margin:10px 0;
-  background:repeating-linear-gradient(90deg,var(--c-cyan) 0 var(--bus-seg),var(--transparent) var(--bus-seg) var(--bus-pitch));
-  background-size:var(--bus-pitch) 100%; animation:flowBus var(--dur-flow) var(--ease) infinite; box-shadow:var(--sh-bus);}
-@keyframes flowBus{to{background-position:var(--bus-pitch) 0;}}
-.fbox{border:2px solid var(--c-magenta); border-radius:var(--r-sm); padding:4px 8px;
-  font-size:var(--fs-small); font-weight:var(--fw-bold); background:var(--s-magenta-10);
-  box-shadow:var(--sh-frame-lo); animation:framePulse var(--dur-frame) var(--ease-io) infinite;}
-@keyframes framePulse{0%,100%{box-shadow:var(--sh-frame-lo);}50%{box-shadow:var(--sh-frame-hi);}}
-.frames{display:flex; justify-content:space-between; gap:4px;}
-.machine{display:flex; flex-wrap:wrap; gap:6px; align-items:center;}
-.machine .st{padding:6px 12px; border-radius:var(--r-sm); font-size:var(--fs-small); font-weight:var(--fw-bold);
-  border:2px solid var(--c-cyan); background:var(--s-cyan-10);}
-.machine .ar{color:var(--c-muted);}
-input[type=range]{width:100%; accent-color:var(--c-amber);}
-.chips{display:flex; flex-wrap:wrap; gap:6px; margin:8px 0;}
+input[type=range]{width:100%; accent-color:var(--c-amber); position:relative; z-index:1;}
+.chips{display:flex; flex-wrap:wrap; gap:5px; margin:8px 0; position:relative; z-index:1;}
 .chips button{font-family:var(--font-ui); font-size:var(--fs-small); font-weight:var(--fw-bold);
-  color:var(--c-ink); background:var(--s-card); border:1px solid var(--s-line);
-  border-radius:var(--r-pill); padding:4px 12px; cursor:pointer;}
+  color:var(--c-ink); background:rgba(255,255,255,.06); border:1px solid var(--s-line);
+  border-radius:var(--r-pill); padding:3px 11px; cursor:pointer;}
 .chips button.on{background:var(--s-amber-12); border-color:var(--c-amber); color:var(--c-amber);}
-.totals{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;}
+.totals{display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:8px; margin-top:10px; position:relative; z-index:1;}
 .totals .t{background:var(--s-amber-08); border:1px solid var(--s-line); border-radius:var(--r-sm); padding:8px 10px;}
-.totals .t .v{font-size:var(--fs-big); font-weight:var(--fw-black); background:var(--grad-stat);
+.totals .v{font-size:var(--fs-big); font-weight:var(--fw-black); background:var(--grad-stat);
   -webkit-background-clip:text; background-clip:text; color:var(--transparent);}
-.totals .t .k{font-size:var(--fs-small); color:var(--c-muted); text-transform:uppercase; letter-spacing:.08em;}
-@media print{ html,body{overflow:visible; height:auto;} .bg,#hud,#hint,#board{cursor:default;}
-  #board{position:static;} #viewport{position:static; transform:none !important;}
-  #edges{display:none;} .node{position:static; width:auto; margin:10px 0; box-shadow:none; background:var(--c-paper); color:var(--c-print-ink);}
-  .node p,.node li{color:var(--c-print-muted);} *{animation:none !important;} }
+.totals .k{font-size:var(--fs-small); color:var(--c-muted); text-transform:uppercase; letter-spacing:.07em;}
+
+/* ---- full-screen screen overlay ---- */
+#overlay{position:fixed; inset:0; z-index:50; display:none; align-items:center; justify-content:center;
+  background:rgba(4,7,16,.82); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); padding:24px;}
+#overlay.open{display:flex;}
+#ovCard{max-width:760px; width:100%; max-height:86vh; overflow:auto; border-radius:var(--r-tile);
+  background:rgba(13,19,48,.96); border:1px solid var(--s-line); padding:28px; position:relative;
+  box-shadow:0 24px 70px rgba(0,0,0,.7), inset 0 0 60px var(--g-screen);}
+#ovCard h2{font-size:26px; margin-bottom:12px; display:flex; align-items:center; gap:10px;}
+#ovCard p, #ovCard li{font-size:15px; color:var(--c-muted);}
+#ovCard b{color:var(--c-ink);}
+#ovCard ul{padding-left:20px;}
+#ovCard li{margin:6px 0;}
+#ovClose{position:absolute; top:14px; right:16px; font-size:15px; font-weight:var(--fw-bold);
+  color:var(--c-ink); background:var(--s-glass); border:1px solid var(--s-line);
+  border-radius:var(--r-sm); padding:6px 14px; cursor:pointer;}
+#ovClose:hover{border-color:var(--c-amber);}
+footer{text-align:center; color:var(--c-muted); font-size:var(--fs-small); padding:0 0 30px;}
+@media print{
+  body{background:var(--c-paper); color:var(--c-print-ink);}
+  .bg,#overlay{display:none;}
+  .tile{background:var(--c-paper); color:var(--c-print-ink); box-shadow:none; border:1px solid var(--c-print-muted); page-break-inside:avoid;}
+  .tile p,.tile li{color:var(--c-print-muted);} .tile b{color:var(--c-print-ink);}
+  a.buy{color:var(--c-link);} *{animation:none !important;}
+}
 </style>
 </head>
 <body>
 <div class="bg"></div>
-<div id="board">
-  <div id="viewport">
-    <svg id="edges"></svg>
-    <!-- nodes injected by JS -->
+
+<header>
+  <span class="badge">Proposal date — December 17, 2026</span>
+  <h1>Project Lumen Wall</h1>
+  <p class="sub">A mosaic wall of self-contained photo screens — one hidden PSU, one daisy-chained 5V bus, WiFi data. <b>Click any screen to open it.</b></p>
+</header>
+
+<div class="mosaic" id="mosaic">
+
+  <div class="tile" data-title="The wall">
+    <h2><span class="dot"></span>The wall</h2>
+    <p>N frames, each with its own screen + Pi. <b>No central video source</b>, no HDMI across the room. Wall cabling: <b>one AC cord + one 2-wire bus</b>. Each frame fails alone; the wall never does.</p>
+    <span class="more">open ↗</span>
   </div>
+
+  <div class="tile" data-title="Topology">
+    <h2><span class="dot"></span>Topology</h2>
+    <p>🔌 wall plug → <b>Mean Well 5V 20A PSU</b> (hidden behind wall) → 18AWG bus, frame-to-frame taps:</p>
+    <div class="busline"></div>
+    <div class="frames"><div class="fbox">F1</div><div class="fbox">F2</div><div class="fbox">F3</div><div class="fbox">F4</div><div class="fbox">F5</div><div class="fbox">F6</div><div class="fbox">F7</div><div class="fbox">F8</div></div>
+    <p style="margin-top:8px">📶 WiFi playlist sync from one photo server. 15cm HDMI lives inside each frame.</p>
+    <span class="more">open ↗</span>
+  </div>
+
+  <div class="tile" data-title="Bill of materials">
+    <h2><span class="dot"></span>BOM / frame</h2>
+    <ul>
+      <li>Pi Zero 2 W $15 <a class="buy" href="https://www.amazon.com/s?k=raspberry+pi+zero+2+w" target="_blank" rel="noopener">Amazon ↗</a></li>
+      <li>10.1″ HDMI panel $30–40 <a class="buy" href="https://www.amazon.com/s?k=10.1+inch+hdmi+lcd+display+driver+board" target="_blank" rel="noopener">Amazon ↗</a></li>
+      <li>15cm HDMI pigtail $4 <a class="buy" href="https://www.amazon.com/s?k=hdmi+cable+15cm+short+pigtail" target="_blank" rel="noopener">Amazon ↗</a></li>
+      <li>18AWG wire + Wagos $3 <a class="buy" href="https://www.amazon.com/s?k=18+awg+stranded+wire+2+conductor" target="_blank" rel="noopener">wire ↗</a> <a class="buy" href="https://www.amazon.com/s?k=wago+221+lever+connector" target="_blank" rel="noopener">wagos ↗</a></li>
+      <li>32GB microSD $6 <a class="buy" href="https://www.amazon.com/s?k=micro+sd+card+32gb+class+10" target="_blank" rel="noopener">Amazon ↗</a></li>
+    </ul>
+    <p style="margin-top:6px"><b>≈ $50/frame</b> · shared: Mean Well RS-100-5 $25–35 <a class="buy" href="https://www.amazon.com/s?k=mean+well+RS-100-5+power+supply" target="_blank" rel="noopener">Amazon ↗</a> · server $0 (owned)</p>
+    <span class="more">open ↗</span>
+  </div>
+
+  <div class="tile" data-title="Economics — pick a scale">
+    <h2><span class="dot"></span>Economics — pick a scale</h2>
+    <div class="chips" id="chips"></div>
+    <input type="range" id="frames" min="1" max="36" value="8">
+    <div class="totals">
+      <div class="t"><div class="v" id="tTotal">$414–499</div><div class="k">total low–high</div></div>
+      <div class="t"><div class="v" id="tPsus">1</div><div class="k">PSUs</div></div>
+      <div class="t"><div class="v" id="tFrame">$52</div><div class="k">$/frame</div></div>
+      <div class="t"><div class="v" id="tYear">~$42/yr</div><div class="k">power</div></div>
+    </div>
+    <span class="more">drag the slider ↗</span>
+  </div>
+
+  <div class="tile" data-title="Compute per frame">
+    <h2><span class="dot"></span>Compute</h2>
+    <ul>
+      <li><span class="tag best">best</span> <b>Pi Zero 2 W</b> $15 → 8 fr $120 <a class="buy" href="https://www.amazon.com/s?k=raspberry+pi+zero+2+w" target="_blank" rel="noopener">↗</a></li>
+      <li><span class="tag alt">if</span> <b>Pi 4 2GB</b> $45 → 8 fr $360 <a class="buy" href="https://www.amazon.com/s?k=raspberry+pi+4+2gb" target="_blank" rel="noopener">↗</a></li>
+      <li><span class="tag warn">no</span> <b>N100 mini PC</b> ~$140 → 8 fr ~$1,120 <a class="buy" href="https://www.amazon.com/s?k=mini+pc+intel+n100" target="_blank" rel="noopener">↗</a></li>
+    </ul>
+    <span class="more">open ↗</span>
+  </div>
+
+  <div class="tile" data-title="Power options">
+    <h2><span class="dot"></span>Power (8 frames)</h2>
+    <ul>
+      <li><span class="tag best">rec</span> <b>single 5V bus</b> ~$65 <a class="buy" href="https://www.amazon.com/s?k=mean+well+RS-100-5" target="_blank" rel="noopener">PSU ↗</a> <a class="buy" href="https://www.amazon.com/s?k=18+awg+stranded+wire+2+conductor" target="_blank" rel="noopener">wire ↗</a></li>
+      <li><span class="tag warn">clutter</span> per-frame 5V/3A warts ~$64+8 bricks <a class="buy" href="https://www.amazon.com/s?k=5v+3a+usb+power+adapter" target="_blank" rel="noopener">↗</a></li>
+      <li><span class="tag alt">clean</span> USB-C hub chain ~$110, voltage drop &gt;4–5 ports <a class="buy" href="https://www.amazon.com/s?k=powered+usb+c+hub+7+port" target="_blank" rel="noopener">hub ↗</a> <a class="buy" href="https://www.amazon.com/s?k=usb+c+cable+power+delivery+short" target="_blank" rel="noopener">cable ↗</a></li>
+    </ul>
+    <span class="more">open ↗</span>
+  </div>
+
+  <div class="tile" data-title="State machine">
+    <h2><span class="dot"></span>Per-frame state machine</h2>
+    <div class="machine"><span class="st">⚡ Boot</span><span class="ar">→</span><span class="st">📶 WiFi</span><span class="ar">→</span><span class="st">📥 Playlist</span><span class="ar">→</span><span class="st">🖼 Render</span><span class="ar">→</span><span class="st">😴 Sleep</span><span class="ar">↻</span></div>
+    <p style="margin-top:8px">Server = photo source; bus = power rail; video stays local per frame.</p>
+    <span class="more">open ↗</span>
+  </div>
+
+  <div class="tile" data-title="Implementation — 5 weeks">
+    <h2><span class="dot"></span>Plan — 5 weeks</h2>
+    <ul>
+      <li><b>Wk 1</b> prototype one frame, measure ~5W</li>
+      <li><b>Wk 2</b> photo server + sync + sleep schedule</li>
+      <li><b>Wk 3–4</b> build frames, wire bus, load-test PSU</li>
+      <li><b>Wk 5</b> mount wall, hide PSU + AC cord</li>
+    </ul>
+    <span class="more">open ↗</span>
+  </div>
+
+  <div class="tile" data-title="Risks">
+    <h2><span class="dot"></span>Risks</h2>
+    <ul>
+      <li>PSU failure → spare RS-100-5 = 5-min swap</li>
+      <li>WiFi drop → cached playlist keeps rendering</li>
+      <li>Voltage drop → split bus at 16+ frames</li>
+      <li>Panel variance → buy one first, then the rest</li>
+    </ul>
+    <span class="more">open ↗</span>
+  </div>
+
+  <div class="tile" data-title="Bottom line">
+    <h2><span class="dot"></span>Bottom line</h2>
+    <p style="font-size:17px">For about <b style="color:var(--c-amber); font-size:22px">~$430</b> and <b style="color:var(--c-amber)">one wall outlet</b>, eight self-contained frames show our photos, sync over WiFi, sleep on schedule — with exactly two cables on the wall. ♥</p>
+    <span class="more">open ↗</span>
+  </div>
+
 </div>
-<div id="hud">
-  <button id="zin">+</button><button id="zout">−</button><button id="zreset">reset view</button>
-</div>
-<div id="hint">drag nodes · drag background to pan · scroll to zoom · proposal date: December 17, 2026</div>
+
+<div id="overlay"><div id="ovCard"><button id="ovClose">✕ close</button><div id="ovBody"></div></div></div>
+
+<footer>Project Lumen Wall · December 17, 2026 · prices USD estimated · links open Amazon search · print = PDF</footer>
 
 <script>
-const AMZ = {
-  zero:  'https://www.amazon.com/s?k=raspberry+pi+zero+2+w',
-  pi4:   'https://www.amazon.com/s?k=raspberry+pi+4+2gb',
-  n100:  'https://www.amazon.com/s?k=mini+pc+intel+n100',
-  panel: 'https://www.amazon.com/s?k=10.1+inch+hdmi+lcd+display+driver+board',
-  hdmi:  'https://www.amazon.com/s?k=hdmi+cable+15cm+short+pigtail',
-  wire:  'https://www.amazon.com/s?k=18+awg+stranded+wire+2+conductor',
-  wago:  'https://www.amazon.com/s?k=wago+221+lever+connector',
-  psu:   'https://www.amazon.com/s?k=mean+well+RS-100-5+power+supply',
-  sd:    'https://www.amazon.com/s?k=micro+sd+card+32gb+class+10',
-  usbc:  'https://www.amazon.com/s?k=powered+usb+c+hub+7+port',
-  cable: 'https://www.amazon.com/s?k=usb+c+cable+power+delivery+short',
-  wart:  'https://www.amazon.com/s?k=5v+3a+usb+power+adapter'
-};
-const link = (u, label) => '<a class="buy" href="' + u + '" target="_blank" rel="noopener">' + label + ' ↗</a>';
-
-const NODES = {
-  root: { x: 620, y: 60, wide: true, html:
-    '<span class="badge">Proposal date — December 17, 2026</span>' +
-    '<h1>Project Lumen Wall</h1>' +
-    '<p>A DIY <b>digital photo frame wall</b>: one hidden 5V/20A PSU behind the wall, one daisy-chained 18AWG power bus, ' +
-    'WiFi data from a single photo server, and each frame rendering its own photos locally. ' +
-    '<b>Wall cabling: one AC cord + one 2-wire bus. Nothing else.</b></p>' },
-  topology: { x: 40, y: 420, html:
-    '<h3><span class="dot"></span>Topology</h3>' +
-    '<p>🔌 wall plug → <b>Mean Well 5V 20A PSU</b> (hidden) → 18AWG bus → every frame is a tap</p>' +
-    '<div class="busline"></div>' +
-    '<div class="frames">' + [1,2,3,4,5,6,7,8].map(i => '<div class="fbox">F' + i + '</div>').join('') + '</div>' +
-    '<p style="margin-top:8px">📶 WiFi playlist sync from one server. HDMI cable is 15cm, inside each frame. Failure of any frame is isolated.</p>' },
-  bom: { x: 440, y: 420, html:
-    '<h3><span class="dot"></span>Bill of materials / frame</h3>' +
-    '<ul>' +
-    '<li>Pi Zero 2 W — $15 ' + link(AMZ.zero, 'Amazon') + '</li>' +
-    '<li>10.1″ HDMI panel — $30–40 ' + link(AMZ.panel, 'Amazon') + '</li>' +
-    '<li>15cm HDMI pigtail — $4 ' + link(AMZ.hdmi, 'Amazon') + '</li>' +
-    '<li>18AWG wire + Wago/terminals — $3 ' + link(AMZ.wire, 'wire') + ' ' + link(AMZ.wago, 'wagos') + '</li>' +
-    '<li>32GB microSD — $6 ' + link(AMZ.sd, 'Amazon') + '</li>' +
-    '<li><b>Per frame ≈ $50</b> · shared: Mean Well RS-100-5 $25–35 ' + link(AMZ.psu, 'Amazon') + ' · photo server $0 (owned)</li>' +
-    '</ul>' },
-  econ: { x: 860, y: 400, wide: true, html:
-    '<h3><span class="dot"></span>Economics — pick a scale</h3>' +
-    '<div class="chips" id="chips"></div>' +
-    '<input type="range" id="frames" min="1" max="36" value="8">' +
-    '<div class="totals">' +
-    '<div class="t"><div class="v" id="tTotal">$414–499</div><div class="k">total (low–high)</div></div>' +
-    '<div class="t"><div class="v" id="tPsus">1</div><div class="k">PSU(s) needed</div></div>' +
-    '<div class="t"><div class="v" id="tFrame">$52</div><div class="k">effective $/frame</div></div>' +
-    '<div class="t"><div class="v" id="tYear">~$42/yr</div><div class="k">electricity</div></div>' +
-    '</div>' +
-    '<p style="margin-top:8px">~5W/frame → one 100W PSU carries ~12 frames; bus splits at 16+. Drag the slider: 1–3 frames, 4, 8, 12, 16, 18, 24, 36…</p>' },
-  compute: { x: 40, y: 820, html:
-    '<h3><span class="dot"></span>Compute per frame</h3>' +
-    '<ul>' +
-    '<li><span class="tag best">best</span> <b>Pi Zero 2 W</b> $15 → 8 frames $120 ' + link(AMZ.zero, 'Amazon') + '</li>' +
-    '<li><span class="tag alt">if</span> <b>Pi 4 2GB</b> $45 → 8 frames $360 ' + link(AMZ.pi4, 'Amazon') + '</li>' +
-    '<li><span class="tag warn">no</span> <b>N100 mini PC</b> ~$140 → 8 frames ~$1,120 ' + link(AMZ.n100, 'Amazon') + '</li>' +
-    '</ul>' },
-  power: { x: 440, y: 830, html:
-    '<h3><span class="dot"></span>Power options (8 frames)</h3>' +
-    '<ul>' +
-    '<li><span class="tag best">recommended</span> <b>single 5V bus</b> ~$65 · robust, one-PSU-swap failure ' + link(AMZ.psu, 'PSU') + ' ' + link(AMZ.wire, 'wire') + '</li>' +
-    '<li><span class="tag warn">cluttered</span> per-frame 5V/3A warts ~$64 + 8 bricks ' + link(AMZ.wart, 'Amazon') + '</li>' +
-    '<li><span class="tag alt">cleaner</span> USB-C hub chain ~$110, voltage drop past 4–5 ports ' + link(AMZ.usbc, 'hub') + ' ' + link(AMZ.cable, 'cable') + '</li>' +
-    '</ul>' },
-  state: { x: 860, y: 830, wide: true, html:
-    '<h3><span class="dot"></span>Per-frame state machine</h3>' +
-    '<div class="machine"><span class="st">⚡ Boot</span><span class="ar">→</span><span class="st">📶 Join WiFi</span><span class="ar">→</span>' +
-    '<span class="st">📥 Fetch playlist</span><span class="ar">→</span><span class="st">🖼 Render loop</span><span class="ar">→</span>' +
-    '<span class="st">😴 Sleep on schedule</span><span class="ar">↻</span></div>' +
-    '<p style="margin-top:8px">Server survives as photo source; bus survives as power rail; video stays local per frame.</p>' },
-  plan: { x: 40, y: 1180, html:
-    '<h3><span class="dot"></span>Implementation — 5 weeks</h3>' +
-    '<ul><li><b>Wk 1</b> prototype one frame, measure ~5W draw</li>' +
-    '<li><b>Wk 2</b> photo server + playlist sync + sleep schedule</li>' +
-    '<li><b>Wk 3–4</b> build all frames, wire bus, load-test one PSU</li>' +
-    '<li><b>Wk 5</b> mount wall, hide PSU + AC cord, connect bus</li></ul>' },
-  risks: { x: 440, y: 1190, html:
-    '<h3><span class="dot"></span>Risks</h3>' +
-    '<ul><li>PSU failure → whole bus down; spare RS-100-5 = 5-min swap</li>' +
-    '<li>WiFi drop → cached playlist keeps rendering</li>' +
-    '<li>Voltage drop → split bus into PSU-fed segments at 16+</li>' +
-    '<li>Panel quality varies → buy one first, then the rest</li></ul>' }
-};
-const EDGES = [['root','topology'],['root','bom'],['root','econ'],['root','compute'],['root','power'],['root','state'],['root','plan'],['root','risks']];
-
-const viewport = document.getElementById('viewport');
-const board = document.getElementById('board');
-const edgesSvg = document.getElementById('edges');
-let scale = 1, tx = 0, ty = 0;
-
-function applyView(){ viewport.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + scale + ')'; }
-function drawEdges(){
-  const r = viewport.getBoundingClientRect();
-  edgesSvg.setAttribute('width', Math.max(r.width, 4000)); edgesSvg.setAttribute('height', Math.max(r.height, 3000));
-  edgesSvg.innerHTML = EDGES.map(([a,b]) => {
-    const A = NODES[a], B = NODES[b];
-    const ax = A.x + (A.wide ? 210 : 170), ay = A.y + 60;
-    const bx = B.x + (B.wide ? 210 : 170), by = B.y + 40;
-    const mx = (ax + bx) / 2;
-    return '<path d="M' + ax + ' ' + ay + ' C' + mx + ' ' + ay + ',' + mx + ' ' + by + ',' + bx + ' ' + by + '"/>';
-  }).join('');
-}
-
-Object.entries(NODES).forEach(([id, n]) => {
-  const el = document.createElement('div');
-  el.className = 'node' + (n.wide ? ' wide' : '');
-  el.id = 'node-' + id;
-  el.style.left = n.x + 'px'; el.style.top = n.y + 'px';
-  el.innerHTML = n.html;
-  viewport.appendChild(el);
-  let sx, sy, ox, oy, moved;
-  el.addEventListener('pointerdown', e => {
-    if (e.target.closest('a,button,input')) return;
-    moved = false; sx = e.clientX; sy = e.clientY;
-    ox = n.x; oy = n.y;
-    el.classList.add('dragging'); el.setPointerCapture(e.pointerId);
-  });
-  el.addEventListener('pointermove', e => {
-    if (!el.classList.contains('dragging')) return;
-    moved = true;
-    n.x = ox + (e.clientX - sx) / scale; n.y = oy + (e.clientY - sy) / scale;
-    el.style.left = n.x + 'px'; el.style.top = n.y + 'px';
-    drawEdges();
-  });
-  el.addEventListener('pointerup', () => el.classList.remove('dragging'));
-});
-
-let pan = null;
-board.addEventListener('pointerdown', e => {
-  if (e.target.closest('.node')) return;
-  pan = { x: e.clientX, y: e.clientY, tx, ty };
-  board.classList.add('panning'); board.setPointerCapture(e.pointerId);
-});
-board.addEventListener('pointermove', e => {
-  if (!pan) return;
-  tx = pan.tx + (e.clientX - pan.x); ty = pan.ty + (e.clientY - pan.y);
-  applyView();
-});
-board.addEventListener('pointerup', () => { pan = null; board.classList.remove('panning'); });
-board.addEventListener('wheel', e => {
-  e.preventDefault();
-  const f = e.deltaY < 0 ? 1.12 : 1 / 1.12;
-  scale = Math.min(2.2, Math.max(0.35, scale * f));
-  applyView();
-}, { passive: false });
-document.getElementById('zin').onclick = () => { scale = Math.min(2.2, scale * 1.2); applyView(); };
-document.getElementById('zout').onclick = () => { scale = Math.max(0.35, scale / 1.2); applyView(); };
-document.getElementById('zreset').onclick = () => { scale = 1; tx = 0; ty = 0; applyView(); };
-
 const PRESETS = [1,2,3,4,6,8,12,16,18,24,36];
 const chips = document.getElementById('chips');
 const slider = document.getElementById('frames');
 function econ(n){
   const psus = Math.max(1, Math.ceil(n / 12));
   const low = n * 48 + psus * 25 + 10, high = n * 58 + psus * 35 + 15;
-  document.getElementById('tTotal').textContent = '$' + low + '–' + '$' + high;
+  document.getElementById('tTotal').textContent = '$' + low + '–$' + high;
   document.getElementById('tPsus').textContent = psus;
-  document.getElementById('tFrame').textContent = '$' + Math.round((high + low) / 2 / n * 10) / 10;
+  document.getElementById('tFrame').textContent = '$' + (Math.round((high + low) / 2 / n * 10) / 10);
   const kwh = Math.round(n * 4.5 * 8.76);
   document.getElementById('tYear').textContent = '~$' + Math.round(kwh * 0.16) + '/yr';
   [...chips.children].forEach(c => c.classList.toggle('on', +c.textContent === n));
@@ -296,13 +272,24 @@ function econ(n){
 PRESETS.forEach(p => {
   const b = document.createElement('button');
   b.textContent = p;
-  b.onclick = () => { slider.value = p; econ(p); };
+  b.onclick = e => { e.stopPropagation(); slider.value = p; econ(p); };
   chips.appendChild(b);
 });
 slider.addEventListener('input', () => econ(+slider.value));
+slider.addEventListener('click', e => e.stopPropagation());
 econ(8);
-applyView(); drawEdges();
-window.addEventListener('resize', drawEdges);
+
+const overlay = document.getElementById('overlay');
+const ovBody = document.getElementById('ovBody');
+document.querySelectorAll('.tile').forEach(t => {
+  t.addEventListener('click', () => {
+    ovBody.innerHTML = '<h2><span class="dot" style="width:12px;height:12px;border-radius:50%;background:var(--grad-num);display:inline-block"></span>' + t.dataset.title + '</h2>' + t.innerHTML.replace(/<span class="more">.*?<\/span>/, '');
+    overlay.classList.add('open');
+  });
+});
+document.getElementById('ovClose').onclick = () => overlay.classList.remove('open');
+overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('open'); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') overlay.classList.remove('open'); });
 </script>
 </body>
 </html>
